@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "author": "Dwij Joshi",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 90,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -260,
+      "left": -140,
+      "attrs": {
+        "pins": "full",
+        "background": "blue",
+        "color": "white"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "bay1",
+      "top": -170,
+      "left": 150,
+      "attrs": {
+        "distance": "60"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "bay2",
+      "top": -20,
+      "left": 150,
+      "attrs": {
+        "distance": "60"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g1",
+      "top": -230,
+      "left": 380,
+      "attrs": {
+        "color": "green",
+        "label": "B1 free"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r1",
+      "top": -170,
+      "left": 380,
+      "attrs": {
+        "color": "red",
+        "label": "B1 full"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "g2",
+      "top": -110,
+      "left": 380,
+      "attrs": {
+        "color": "green",
+        "label": "B2 free"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "r2",
+      "top": -50,
+      "left": 380,
+      "attrs": {
+        "color": "red",
+        "label": "B2 full"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg1",
+      "top": -230,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr1",
+      "top": -170,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rg2",
+      "top": -110,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rr2",
+      "top": -50,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "gate",
+      "top": 170,
+      "left": 280,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "note1",
+      "top": 350,
+      "left": -330,
+      "attrs": {
+        "text": "Two bay parking assistant. Click a bay sensor and move its slider.\nBelow 30 cm the bay is occupied. FREE shows on the LCD and serial.\nThe gate servo closes when both bays are full."
+      }
+    }
+  ],
+  "connections": [
+    [
+      "lcd1:VSS",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:VDD",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:V0",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:RS",
+      "uno:A0",
+      "green",
+      []
+    ],
+    [
+      "lcd1:RW",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:E",
+      "uno:A1",
+      "green",
+      []
+    ],
+    [
+      "lcd1:D4",
+      "uno:A2",
+      "blue",
+      []
+    ],
+    [
+      "lcd1:D5",
+      "uno:A3",
+      "blue",
+      []
+    ],
+    [
+      "lcd1:D6",
+      "uno:A4",
+      "blue",
+      []
+    ],
+    [
+      "lcd1:D7",
+      "uno:A5",
+      "blue",
+      []
+    ],
+    [
+      "lcd1:A",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:K",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bay1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "bay1:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "bay1:TRIG",
+      "uno:2",
+      "orange",
+      []
+    ],
+    [
+      "bay1:ECHO",
+      "uno:3",
+      "purple",
+      []
+    ],
+    [
+      "bay2:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "bay2:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "bay2:TRIG",
+      "uno:4",
+      "orange",
+      []
+    ],
+    [
+      "bay2:ECHO",
+      "uno:5",
+      "purple",
+      []
+    ],
+    [
+      "uno:6",
+      "rg1:1",
+      "green",
+      []
+    ],
+    [
+      "rg1:2",
+      "g1:A",
+      "green",
+      []
+    ],
+    [
+      "g1:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:7",
+      "rr1:1",
+      "orange",
+      []
+    ],
+    [
+      "rr1:2",
+      "r1:A",
+      "orange",
+      []
+    ],
+    [
+      "r1:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:8",
+      "rg2:1",
+      "green",
+      []
+    ],
+    [
+      "rg2:2",
+      "g2:A",
+      "green",
+      []
+    ],
+    [
+      "g2:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "uno:9",
+      "rr2:1",
+      "orange",
+      []
+    ],
+    [
+      "rr2:2",
+      "r2:A",
+      "orange",
+      []
+    ],
+    [
+      "r2:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "gate:PWM",
+      "uno:10",
+      "orange",
+      []
+    ],
+    [
+      "gate:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "gate:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
