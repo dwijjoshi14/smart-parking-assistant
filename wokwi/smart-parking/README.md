@@ -36,7 +36,13 @@ All HC-SR04 modules and the servo use 5V and GND. Each LED has a 220 ohm resisto
 
 ## Run
 
-In Wokwi, create a new Arduino Uno project and paste in `sketch.ino`, `diagram.json` and `libraries.txt`, or open this folder in Wokwi for VS Code and start the simulator. Press Start, then click a sensor and move its slider.
+[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484367128289681409)
+
+**Run the public project:** https://wokwi.com/projects/484367128289681409
+
+Open the link and press Start, then click a sensor and move its slider. The wiring is my reference layout, since the original pin map was not available.
+
+To run the same files in a blank Wokwi project, create a new Arduino Uno project and paste in `sketch.ino`, `diagram.json` and `libraries.txt`, or open this folder in Wokwi for VS Code and start the simulator.
 
 To build the firmware for Wokwi for VS Code with arduino-cli:
 
@@ -48,4 +54,4 @@ The build output is `build/sketch.ino.hex` and `build/sketch.ino.elf`, which is 
 
 ## Notes
 
-The circuit is a reference build, not the original 2024 hardware. The 95 percent detection accuracy from 5 to 100 cm and the loop under 50 ms are from the original capstone notes, not from this Wokwi build. The screenshots are from real Wokwi editor runs of these files, not from a published Wokwi project. The public project link is still pending.
+The circuit is a reference build, not the original 2024 hardware. The 95 percent detection accuracy from 5 to 100 cm and the loop under 50 ms are from the original capstone notes, not from this Wokwi build. The screenshots are from real Wokwi runs of these files, and the public project is live at https://wokwi.com/projects/484367128289681409.

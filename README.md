@@ -6,6 +6,20 @@ A two bay parking assistant rebuilt as an Arduino Uno Wokwi circuit. One HC-SR04
 
 **The wiring is my reference layout, since the original pin map was not available.** The original 2024 capstone used an Arduino and an ultrasonic sensor; the repo did not keep a pin map or parts list, so this build chooses sensible pins and parts for a two bay version.
 
+## Live demo: run it in Wokwi
+
+[![Run in Wokwi](https://img.shields.io/badge/Wokwi-Run%20the%20circuit-0091DD?style=flat-square)](https://wokwi.com/projects/484367128289681409)
+
+**Run it in Wokwi:** https://wokwi.com/projects/484367128289681409
+
+This is a real Wokwi circuit you can press play on. It runs the Arduino Uno sketch on a two bay parking assistant with two HC-SR04 sensors, four LEDs, a gate servo, an LCD1602 and a serial readout. **The wiring is my reference layout, since the original pin map was not available.**
+
+[![Two bay parking circuit running in Wokwi](wokwi/smart-parking/screenshot.png)](https://wokwi.com/projects/484367128289681409)
+
+- At 60 cm on both sensors the LCD reads `FREE 2 / 2` and `B1 FREE B2 FREE`, both green LEDs are on and serial prints `bay1=60cm bay2=60cm free=2/2 gate=OPEN`.
+- With both sensors at 20 cm the LCD reads `FREE 0 / 2`, both red LEDs are on, the gate servo moves to 0 degrees and serial prints `free=0/2 gate=CLOSED`.
+- The files are in [`wokwi/smart-parking/`](wokwi/smart-parking/README.md) if you want to copy them into your own Wokwi project or open the folder with Wokwi for VS Code.
+
 ## What is in the repo
 
 - [`wokwi/smart-parking/sketch.ino`](wokwi/smart-parking/sketch.ino): Arduino Uno firmware. Reads both HC-SR04 sensors, sets the bay LEDs, writes the gate servo, updates the LCD and prints a serial line every 500 ms.
@@ -41,16 +55,20 @@ A two bay parking assistant rebuilt as an Arduino Uno Wokwi circuit. One HC-SR04
 
 ## Run it in Wokwi
 
-There is no public Wokwi project link yet; the story page has one placeholder line for it once the project is published from my own Wokwi account. To run the files now:
+**Run the public project:** https://wokwi.com/projects/484367128289681409
+
+Open the link, press Start, then click a bay HC-SR04 and move its distance slider. **The wiring is my reference layout, since the original pin map was not available.**
+
+The public Wokwi project is saved and ready to run. The screenshots show the free run at 60 cm and the full run at 20 cm.
+
+To run the same files in a blank Wokwi project:
 
 1. Open Wokwi and create a new Arduino Uno project.
 2. Copy `sketch.ino`, `diagram.json` and `libraries.txt` from `wokwi/smart-parking/` into the project, or open the folder with Wokwi for VS Code.
 3. Press Start, then click a bay HC-SR04 and move its distance slider.
 
-The screenshots come from running the committed files in the Wokwi editor. They are not a published Wokwi project, and the public project link on the portfolio story page is still a placeholder until I publish it from my own account.
-
 ## Honest notes
 
 - This is a Wokwi rebuild of the capstone idea, not the original 2024 hardware. No physical build was photographed, and the reported 95 percent accuracy from 5 to 100 cm and the feedback loop under 50 ms come from the original project notes, not from this circuit.
 - The circuit uses two bays and a gate servo to make the free space behavior visible. The original project used proximity feedback that sped up as the car closed in; that model is still on the portfolio story page.
-- Both screenshots are real Wokwi editor runs of the committed files: default sensors at 60 cm give `free=2/2 gate=OPEN`, and both sensors at 20 cm give `free=0/2 gate=CLOSED`. The public Wokwi project is not published yet.
+- Both screenshots are real Wokwi runs of the committed files: default sensors at 60 cm give `free=2/2 gate=OPEN`, and both sensors at 20 cm give `free=0/2 gate=CLOSED`. The public project is live at https://wokwi.com/projects/484367128289681409.
